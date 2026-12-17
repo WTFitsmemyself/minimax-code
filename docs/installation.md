@@ -9,12 +9,12 @@ Install Node.js 22.19+ (22.x), 24.2+ (24.x), 25 or 26 first. npm still needs net
 access to public npm for runtime dependencies. Native dependencies can require
 Python and C/C++ build tools when no matching prebuilt binary is available.
 
-For example, for an available `v0.4.13` release:
+For example, for the current `v0.8.5` release:
 
 ```bash
-# Linux; on macOS use: shasum -a 256 -c minimax-code-0.4.13.tar.gz.sha256
-sha256sum -c minimax-code-0.4.13.tar.gz.sha256
-npm install --global ./minimax-code-0.4.13.tar.gz --registry=https://registry.npmjs.org/ --include=optional --ignore-scripts=false --allow-scripts=better-sqlite3
+# Linux; on macOS use: shasum -a 256 -c minimax-code-0.8.5.tar.gz.sha256
+sha256sum -c minimax-code-0.8.5.tar.gz.sha256
+npm install --global ./minimax-code-0.8.5.tar.gz --registry=https://registry.npmjs.org/ --include=optional --ignore-scripts=false --allow-scripts=better-sqlite3
 mcode --version
 ```
 
@@ -31,11 +31,11 @@ the package, use `npm uninstall --global @minimax-ai/code`. User data remains in
 
 ## Install from source
 
-The official CLI is available as [`@minimax-ai/code`](https://www.npmjs.com/package/@minimax-ai/code). Public npm `latest` was 0.6.9 on 2026-10-13. Follow the [official quick start](https://agent.minimax.io/docs/cli/quick-start) or the [README installation steps](../README.md#quick-start) for the macOS / Linux / WSL installer, Windows PowerShell installer, or npm installation.
+The official CLI is available as [`@minimax-ai/code`](https://www.npmjs.com/package/@minimax-ai/code). The public npm `latest` dist-tag currently resolves to 0.8.9. Follow the [official quick start](https://agent.minimax.io/docs/cli/quick-start) or the [README installation steps](../README.md#quick-start) for the macOS / Linux / WSL installer, Windows PowerShell installer, or npm installation.
 
 For npm, use the command in the README: it explicitly selects the public registry, includes optional dependencies, and allows the `@minimax-ai/code` and `better-sqlite3` lifecycle scripts. SQLite is declared optional in the package metadata, but a working native SQLite binding is required at runtime. Do not omit optional dependencies or disable installation scripts. On npm versions that enforce script approvals, `--allow-scripts` grants these two packages permission without allowing every dependency script.
 
-`@latest` follows the stable npm dist-tag. For a reproducible CLI version, replace `@latest` with an exact published version such as `@0.6.9`, keeping the other options. Use Node.js 22.19+ (22.x), 24.2+ (24.x), 25, or 26 for both npm and source installations.
+`@latest` follows the stable npm dist-tag. For a reproducible CLI version, replace `@latest` with an exact published version such as `@0.8.9`, keeping the other options. Use Node.js 22.19+ (22.x), 24.2+ (24.x), 25, or 26 for both npm and source installations.
 
 This guide builds the 0.6.3 source preview. Workspace and local-build manifests remain `private: true` to prevent accidental publishing, except `@minimax-ai/code-sdk`. That package is public and is published only as a checked tarball (`packages/code-sdk/RELEASING.md`); `prepublishOnly` rejects `npm publish` in the package directory. A source checkout may contain additional reviewed distribution changes; matching version strings alone do not establish byte-for-byte or build-provenance equivalence with the official npm tarball. Use the committed source revision and release receipt to identify a source build.
 
